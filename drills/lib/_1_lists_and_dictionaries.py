@@ -90,8 +90,8 @@ def reverse_each_element(list):
 #   Call:    sort_by_last_letter(['banana', 'apple', 'carrot', 'avocado'])
 #   Returns: ['banana', 'apple', 'avocado', 'carrot']
 def sort_by_last_letter(list):
-    
-
+    list.sort(key=lambda item: item[-1])
+    return list
 
 # Method name: greater_than_5
 # Purpose: returns only numbers greater than 5
@@ -99,7 +99,8 @@ def sort_by_last_letter(list):
 # Example:
 #   Call:    greater_than_5([9, 3, 44, 7])
 #   Returns: [9, 44, 7]
-
+def greater_than_5(list):
+    return [item for item in list if item > 5]
 
 
 # Method name: greater_than
@@ -108,7 +109,8 @@ def sort_by_last_letter(list):
 # Example:
 #   Call:    greater_than([9, 3, 6, 44, 7, 7], 6)
 #   Returns: [9, 44, 7, 7]
-
+def greater_than(list, int):
+    return [item for item in list if item > int]
 
 
 # Method name: less_than
@@ -117,7 +119,8 @@ def sort_by_last_letter(list):
 # Example:
 #   Call:    less_than([9, 3, 6, 44, 1, 7, 7], 6)
 #   Returns: [3, 1]
-
+def less_than(list, int):
+    return [item for item in list if item < int]
 
 
 # Method name: words_shorter_than
@@ -126,7 +129,8 @@ def sort_by_last_letter(list):
 # Example:
 #   Call:    words_shorter_than(['banana', 'apple', 'orange', 'nut', 'avocado'], 6)
 #   Returns: ['apple', 'nut']
-
+def words_shorter_than(list, int):
+    return [item for item in list if len(item) < int]
 
 
 # Method name: all_above
@@ -137,8 +141,8 @@ def sort_by_last_letter(list):
 #   Returns: False
 #   Call:    all_above([9, 3, 6, 44, 1, 7, 7], 0)
 #   Returns: True
-
-
+def all_above(list, int):
+    return all(item > int for item in list)
 
 # Method name: all_below
 # Purpose: returns True if all elements are less than the number provided
@@ -148,7 +152,8 @@ def sort_by_last_letter(list):
 #   Returns: False
 #   Call:    all_below([9, 3, 6, 44, 1, 7, 7], 100)
 #   Returns: True
-
+def all_below(list, int):
+    return all(item < int for item in list)
 
 
 # Method name: multiply_each_by
@@ -157,7 +162,8 @@ def sort_by_last_letter(list):
 # Example:
 #   Call:    multiply_each_by([9, 3, 6, 44, 1, 7, 7], 2)
 #   Returns: [18, 6, 12, 88, 2, 14, 14]
-
+def multiply_each_by(list, int):
+    return [item * int for item in list]
 
 
 # == DICTIONARY EXERCISES ==
