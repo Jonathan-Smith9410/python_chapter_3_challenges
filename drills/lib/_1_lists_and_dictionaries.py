@@ -20,7 +20,8 @@
 # Example:
 #   Call:    fourth_element([1, 2, 3, 4, 5])
 #   Returns: 4
-
+def fourth_element(list):
+    return list[3]
 
 
 # Method name: average
@@ -29,7 +30,8 @@
 # Example:
 #   Call:    average([3, 1, 44, 1])
 #   Returns: 12.25
-
+def average(list):
+    return sum(list) / len(list)
 
 
 # Method name: lowest_squared
@@ -38,7 +40,8 @@
 # Example:
 #   Call:    lowest_squared([5, 3, 44, 7])
 #   Returns: 9
-
+def lowest_squared(list):
+    return min(list) ** 2
 
 
 # Method name: highest_squared
@@ -47,8 +50,8 @@
 # Example:
 #   Call:    highest_squared([5, 3, 44, 7])
 #   Returns: 1936
-
-
+def highest_squared(list):
+    return max(list) ** 2
 
 # Method name: starts_with_a
 # Purpose: returns only elements starting with 'a'
@@ -56,7 +59,8 @@
 # Example:
 #   Call:    starts_with_a(['banana', 'apple', 'orange', 'avocado'])
 #   Returns: ['apple', 'avocado']
-
+def starts_with_a(list):
+    return [item for item in list if item[0] == "a"]
 
 
 # Method name: starts_with_a_vowel
@@ -65,17 +69,19 @@
 # Example:
 #   Call:    starts_with_a_vowel(['banana', 'apple', 'orange', 'avocado'])
 #   Returns: ['apple', 'orange', 'avocado']
+def starts_with_a_vowel(list):
+    vowels = "aeiou"
+    return [item for item in list if item[0].lower() in vowels]
 
 
-
-# Method name: reverse_each_element
+# Method name: 
 # Purpose: reverses each string in the given list
 # Arguments: one list
 # Example:
 #   Call:    reverse_each_element(['one', 'two'])
 #   Returns: ['eno', 'owt']
-
-
+def reverse_each_element(list):
+    return [item[::-1] for item in list]
 
 # Method name: sort_by_last_letter
 # Purpose: returns the list, sorted by the last letter alphabetically
@@ -83,7 +89,8 @@
 # Example:
 #   Call:    sort_by_last_letter(['banana', 'apple', 'carrot', 'avocado'])
 #   Returns: ['banana', 'apple', 'avocado', 'carrot']
-
+def sort_by_last_letter(list):
+    
 
 
 # Method name: greater_than_5
