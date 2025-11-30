@@ -174,7 +174,8 @@ def multiply_each_by(list, int):
 # Example:
 #   Call:    values_summed({'cat': 4, 'person': 2, 'centipede': 100})
 #   Returns: 106
-
+def values_summed(dict):
+    return sum(dict.values())
 
 
 # Method name: add_key_value_pair
@@ -183,7 +184,9 @@ def multiply_each_by(list, int):
 # Example:
 #   Call:    add_key_value_pair({'cat': 4, 'person': 2, 'centipede': 100}, 'dog', 4)
 #   Returns: {'cat': 4, 'person': 2, 'centipede': 100, 'dog': 4}
-
+def add_key_value_pair(dict, key, value):
+    dict[key] = value
+    return dict
 
 
 # Method name: remove_key_value_pair
@@ -192,7 +195,10 @@ def multiply_each_by(list, int):
 # Example:
 #   Call:    remove_key_value_pair({'cat': 4, 'person': 2, 'centipede': 100}, 'cat')
 #   Returns: {'person': 2, 'centipede': 100}
-
+def remove_key_value_pair(dict, key):
+    if key in dict:
+        del dict[key]
+    return dict
 
 
 # Method name: where_value_below
@@ -201,7 +207,8 @@ def multiply_each_by(list, int):
 # Example:
 #   Call:    where_value_below({'cat': 4, 'person': 2, 'centipede': 100}, 5)
 #   Returns: {'cat': 4, 'person': 2}
-
+def where_value_below(dict, int):
+    return {key: value for key, value in dict.items() if value < int}
 
 
 # Method name: where_key_starts_with
@@ -210,5 +217,6 @@ def multiply_each_by(list, int):
 # Example:
 #   Call:    where_key_starts_with({'cat': 4, 'person': 2, 'centipede': 100}, 'c')
 #   Returns: {'cat': 4, 'centipede': 100}
-
+def where_key_starts_with(dict, letter):
+    return {key: value for key, value in dict.items() if key[0] == letter}
 
