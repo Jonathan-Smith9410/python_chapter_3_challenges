@@ -63,6 +63,21 @@
 #   'Good night, Bobby!'
 #   > greeter.good_morning('Bobby')
 #   'Good morning, Bobby!'
+class Greeter():
+    def __init__(self):
+        pass
+
+    def hello(self, name):
+        return f"Hello, {name}!"
+    
+    def goodbye(self, name):
+        return f"Goodbye, {name}!"
+    
+    def good_night(self, name):
+        return f"Good night, {name}!"
+    
+    def good_morning(self, name):
+        return f"Good morning, {name}!"    
 
 
 
@@ -84,7 +99,15 @@
 #   > basket.add('orange')
 #   > basket.list_items()
 #   ['apple', 'banana', 'orange']
+class Basket():
+        def __init__(self):
+            self.output_list = []
 
+        def add(self, item):
+            self.output_list.append(item)
+
+        def list_items(self):
+            return self.output_list
 
 
 # Class name: Calculator
@@ -119,8 +142,28 @@
 #   0.875
 #   > calculator.list_history()
 #   [3, 12, -1, 0.875]
+class Calculator():
+    def __init__(self):
+        self.history_list =[]
 
-
+    def add(self, num1, num2):
+        self.history_list.append(num1 + num2)
+        return num1 + num2
+    
+    def multiply(self, num1, num2):
+        self.history_list.append(num1 * num2)
+        return num1 * num2
+    
+    def subtract(self, num1, num2):
+        self.history_list.append(num1 - num2)
+        return num1 - num2
+    
+    def divide(self, num1, num2):
+        self.history_list.append(num1 / num2)
+        return num1 / num2
+    
+    def list_history(self):
+        return self.history_list
 
 # Class name: Cohort
 # Purpose: store a list of students
@@ -145,7 +188,18 @@
 #   [{'name' : 'Jo', 'employer' : 'NASA'}, {'name' : 'Alex', 'employer' : 'NASA'}, {'name' : 'Bobby', 'employer' : 'Google'}]
 #   > cohort.list_employed_by('NASA')
 #   [{'name' : 'Jo', 'employer' : 'NASA'}, {'name' : 'Alex', 'employer' : 'NASA'}]
+class Cohort():
+    def __init__(self):
+        self.student_list = []
 
+    def add_student(self, input_dict):
+        self.student_list.append(input_dict)
+
+    def list_students(self):
+        return self.student_list
+    
+    def list_employed_by(self, employer_name):
+        return [item for item in self.student_list if item.get("employer") == employer_name]
 
 
 # Class name: Person
@@ -182,4 +236,24 @@
 #   > person.get_pets()
 #   'Alex has 3 pets: a cat called Arthur, a dog called Judith, a goldfish called Gwen'
 
+class Person():
+    def __init__(self, complex_dict):
+        self.input_dict = complex_dict
 
+    def get_work_address(self):
+        for item in self.input_dict.get("addresses"):
+            if item["name"] == "work":
+                return item["building"] + " " + item["street"]
+
+    def get_home_address(self):
+        for item in self.input_dict.get("addresses"):
+            if item["name"] == "home":
+                return item["building"] + " " + item["street"]
+
+    def get_pets(self):
+        person_name = self.input_dict["name"]
+        pets_list = self.input_dict.get("pets", [])
+        pet_count = len(pets_list)
+        pet_info = [f"a {pet['animal']} called {pet['name']}" for pet in pets_list]
+        pets_string = ", ".join(pet_info) 
+        return f"{person_name} has {pet_count} pets: {pets_string}"
