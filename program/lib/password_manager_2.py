@@ -69,4 +69,33 @@
 
 from datetime import datetime
 class PasswordManager2():
-    pass
+    def __init__(self):
+        self.password_dict = {}
+
+    def add(self, service_name, password):
+        spec_chars = "!@$%&"
+        if len(password) > 7 and any(char in spec_chars for char in password) and password not in self.password_dict.values():
+            self.password_dict[service_name] = password
+
+    def update(self, service_name, password):
+        self.add(service_name, password)
+
+    def remove(self, service_name):
+        del self.password_dict[service_name]
+
+    def get_for_service(self, service_name):
+        return self.password_dict.get(service_name)
+    
+    def list_services(self):
+        return list(self.password_dict.keys())
+    
+    def sort_services_by(self, input_string, optional=""):
+        services_list = list(self.password_dict.keys())
+        if input_string == "service":
+            if optional == "reverse":
+                return sorted(services_list, reverse = True)
+            return sorted(services_list)
+        if input_string == "added_on":
+            if optional == "reverse":
+                return services_list[::-1]
+            return services_list
